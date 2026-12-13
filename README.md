@@ -16,7 +16,7 @@ Here $\gamma$ controls weight decay and $\sigma^2$ sets the noise level. Conside
 
 $$
 V(\lambda)=\gamma\lVert\theta_\lambda\rVert^2+
-\frac{\sigma^2}{2}\operatorname{Tr} S(\theta_\lambda).
+\frac{\sigma^2}{2}\mathrm{Tr}\,S(\theta_\lambda).
 $$
 
 In the diffusion model, the drift of $C(\theta)=\tfrac12\theta^\top A\theta$ at $\theta_\lambda$ is $-V'(\lambda)$. A finite equilibrium therefore minimizes $V$. The proof also covers cases where the drift approaches zero only at infinity.
@@ -29,7 +29,7 @@ The original paper defines its observable as $2C$. Section 5 of the note explain
 
 Start with $u=(2,1)$ and $v=0.5$. Multiply $u$ by $e^\lambda$ and divide $v$ by the same factor. For this rescaling, $C$ is half the difference between the squared norms of the two factors.
 
-The loss is $\tfrac12\lVert vu-y\rVert^2$. The Gaussian target $y$ has mean $(0.8,0.7)$ and covariance $\operatorname{diag}(1,9)$.
+The loss is $\tfrac12\lVert vu-y\rVert^2$. The Gaussian target $y$ has mean $(0.8,0.7)$ and covariance $\mathrm{diag}(1,9)$.
 
 With $\gamma=0.04$ and $\sigma^2=0.08$, the potential and its minimizer are
 
