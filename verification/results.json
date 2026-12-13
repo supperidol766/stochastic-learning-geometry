@@ -1,0 +1,119 @@
+{
+  "protocol": "SGE_Noise_Equilibrium_v1",
+  "mode": "formal",
+  "status": "PASS",
+  "checks": {
+    "fusion_within_5_mc_se": true,
+    "drift_equals_negative_potential_derivative": true,
+    "positive_curvature_on_grid": true,
+    "root_within_5_mc_se": true,
+    "drift_signs_at_root_offsets": true,
+    "covariance_transport": true,
+    "sample_gradient_orthogonality": true
+  },
+  "max_fusion_z": 0.9284562842662152,
+  "root_z": 0.11851217497816371,
+  "max_transport_error": 1.7763568394002505e-15,
+  "max_orthogonality_error": 1.065575879396586e-16,
+  "seed": 20261213,
+  "independent_antithetic_pairs": 60000,
+  "euler_h": 0.02,
+  "gamma": 0.04,
+  "sigma2": 0.08,
+  "fusion": [
+    {
+      "s": 0.0,
+      "mc": 0.0,
+      "se": 0.0,
+      "theory": -0.0
+    },
+    {
+      "s": 0.125,
+      "mc": -0.0002640516130241412,
+      "se": 1.6711751005156996e-06,
+      "theory": -0.00026250000000000004
+    },
+    {
+      "s": 0.25,
+      "mc": -0.001056206452096406,
+      "se": 6.684700402062775e-06,
+      "theory": -0.0010500000000000002
+    },
+    {
+      "s": 0.375,
+      "mc": -0.002376464517217647,
+      "se": 1.504057590464124e-05,
+      "theory": -0.0023625
+    },
+    {
+      "s": 0.5,
+      "mc": -0.004224825808386595,
+      "se": 2.6738801608251088e-05,
+      "theory": -0.004200000000000001
+    },
+    {
+      "s": 0.625,
+      "mc": -0.0066012903256036605,
+      "se": 4.177937751289233e-05,
+      "theory": -0.0065625
+    },
+    {
+      "s": 0.75,
+      "mc": -0.00950585806886929,
+      "se": 6.0162303618564946e-05,
+      "theory": -0.00945
+    },
+    {
+      "s": 0.875,
+      "mc": -0.012938529038183037,
+      "se": 8.188757992526898e-05,
+      "theory": -0.012862499999999999
+    },
+    {
+      "s": 1.0,
+      "mc": -0.01689930323354532,
+      "se": 0.00010695520643300437,
+      "theory": -0.016800000000000002
+    }
+  ],
+  "max_abs_G_plus_numeric_Vprime": 1.5981171941348293e-10,
+  "min_numeric_Vpp": 2.2515245223786446,
+  "max_abs_Vpp_error": 4.709135681846277e-06,
+  "max_abs_mc_drift_error": 0.00937489438030692,
+  "root_theory": -0.46969271155442116,
+  "root_mc": -0.4695925211763381,
+  "root_mc_se_approx": 0.0008454015640293943,
+  "root_abs_error": 0.00010019037808306486,
+  "drift_left": 0.5865968719818906,
+  "drift_right": -0.5865968719818906,
+  "finite_step": [
+    {
+      "h": 0.04,
+      "raw_drift": -1.2247571616772686,
+      "expected_finite_step_bias": 0.00020800000000000042,
+      "corrected_drift": -1.2249651616772685,
+      "theory": -1.22
+    },
+    {
+      "h": 0.02,
+      "raw_drift": -1.2248611616772789,
+      "expected_finite_step_bias": 0.00010400000000000021,
+      "corrected_drift": -1.224965161677279,
+      "theory": -1.22
+    },
+    {
+      "h": 0.01,
+      "raw_drift": -1.224913161677257,
+      "expected_finite_step_bias": 5.2000000000000105e-05,
+      "corrected_drift": -1.224965161677257,
+      "theory": -1.22
+    },
+    {
+      "h": 0.005,
+      "raw_drift": -1.2249391616773042,
+      "expected_finite_step_bias": 2.6000000000000053e-05,
+      "corrected_drift": -1.2249651616773043,
+      "theory": -1.22
+    }
+  ]
+}

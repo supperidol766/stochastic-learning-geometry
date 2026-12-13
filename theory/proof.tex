@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper,twocolumn]{article}
+\usepackage[top=19mm,bottom=20mm,left=17mm,right=17mm,columnsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{balance}
+\usepackage[hidelinks,unicode]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\setlength{\jot}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\baselinestretch}{1.01}
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{4pt}
+\setlist[enumerate]{leftmargin=*,topsep=3pt,itemsep=2pt,parsep=0pt}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\hypersetup{pdftitle={A Geometric Proof of the SGD Noise-Equilibrium Theorem},pdfsubject={Orbitwise equilibrium in Theorem 4.3 of Liu Ziyin et al. (NeurIPS 2024)}}
+\pagestyle{plain}
+\begin{document}
+\twocolumn[
+\begin{center}
+{\LARGE\bfseries A Geometric Proof of the SGD\par Noise-Equilibrium Theorem\par}
+\vspace{7pt}
+\end{center}
+]
+The proof of Theorem~4.3 in \cite{ziyin2024} splits the eigenvalues of a matrix by sign. We give a different argument. Along each symmetry orbit, the drift is the negative derivative of a convex function. Its minima give the finite equilibria.
+
+\section{Setup}
+Let $\Theta\subseteq\R^d$ be open and invariant under $T_\lambda=e^{\lambda A}$, with $A=A^\top$. Assume that the differentiable sample loss satisfies
+\begin{equation}
+\ell(T_\lambda\theta,z)=\ell(\theta,z),\qquad \lambda\in\R.
+\label{eq:sym}
+\end{equation}
+Write $g(\theta,z)=\nabla_\theta\ell(\theta,z)$, $L=\E_z\ell$ and $S(\theta)=\Cov_z(g(\theta,z))$. Assume $\E_z\|g\|^2<\infty$ and $\nabla L=\E_z g$. On any interval where a solution exists, consider the diffusion
+\begin{equation}
+\begin{aligned}
+d\theta_t&=b(\theta_t)\,dt+\sqrt{2\sigma^2S(\theta_t)}\,dW_t,\\
+b(\theta)&=-\nabla L(\theta)-2\gamma\theta,
+\end{aligned}
+\label{eq:sde}
+\end{equation}
+where $\gamma,\sigma^2\geq0$. Set $C(x)=\tfrac12 x^\top A x$ on $\R^d$.
+
+Differentiating \eqref{eq:sym} with respect to $\theta$ and with respect to $\lambda$ at zero gives
+\[
+\begin{aligned}
+g(T_\lambda\theta,z)&=T_\lambda^{-1}g(\theta,z),\\
+(A\theta)^\top g(\theta,z)&=0.
+\end{aligned}
+\]
+Taking expectations and covariances yields
+\begin{equation}
+\begin{aligned}
+S(T_\lambda\theta)&=T_\lambda^{-1}S(\theta)T_\lambda^{-1},\\
+(A\theta)^\top\nabla L&=0,\qquad S(\theta)A\theta=0.
+\end{aligned}
+\label{eq:identities}
+\end{equation}
+These identities use samplewise symmetry, as in \cite[Apps.~B.1--B.2, Lemma~B.1]{ziyin2024}.
+
+\section{Local drift and second-order noise}
+At a fixed state $\theta$, freeze the coefficients of \eqref{eq:sde} and write a step of size $h$ as
+\[
+\theta^+=\theta+hb+\sqrt h\,\xi,
+\quad \xi\sim\mathcal N(0,2\sigma^2S(\theta)).
+\]
+For $s\in[0,1]$, let $m_s=\theta+shb$ and $\nu_s=\Law(s\sqrt h\,\xi)$. Translating $\nu_s$ by $m_s$ gives the interpolated law
+\[
+\mu_s=(x\mapsto m_s+x)_\#\nu_s.
+\]
+The quadratic observable satisfies
+\begin{equation}
+\begin{aligned}
+\int C(x)\,d\mu_s(x)-C(m_s)
+&=\tfrac12\tr(A\Cov(\mu_s))\\
+&=s^2h\sigma^2\tr(AS(\theta)).
+\end{aligned}
+\label{eq:response}
+\end{equation}
+In the expansion of $C(m_s+s\sqrt h\,\xi)$, the cross term has zero expectation because $\E\xi=0$.
+
+At $s=1$, including the mean displacement gives
+\[
+\begin{aligned}
+\frac{\E C(\theta^+)-C(\theta)}{h}
+&=\theta^\top Ab+\frac h2 b^\top Ab\\
+&\quad+\sigma^2\tr(AS(\theta)).
+\end{aligned}
+\]
+By \eqref{eq:identities}, $\theta^\top Ab=-4\gamma C(\theta)$. As $h\downarrow0$ at fixed $\sigma^2$, we recover the It\^o drift
+\begin{equation}
+\mathcal LC=G(\theta):=-4\gamma C(\theta)+\sigma^2\tr(AS(\theta)).
+\label{eq:drift}
+\end{equation}
+Moreover, $S(\theta)A\theta=0$ implies that the It\^o martingale coefficient vanishes. Hence $dC(\theta_t)=G(\theta_t)\,dt$ along the diffusion.
+
+\begin{remark}
+In $\mathcal P_2(\R^d)$, write $\mu_s=\Law(\theta+sZ)$ with $Z=hb+\sqrt h\,\xi$. Coupling with the same $Z$ gives $W_2(\mu_s,\mu_t)\leq |s-t|(\E\|Z\|^2)^{1/2}$. The reverse triangle inequality via $\delta_\theta$ gives equality. Thus $\mu_s$ is a constant-speed geodesic.
+\end{remark}
+
+\section{Convex potential along the symmetry orbit}
+Fix $\theta$ and write $\theta_\lambda=T_\lambda\theta$, $S_0=S(\theta)$. Define
+\[
+M_\lambda=T_\lambda^\top T_\lambda=e^{2\lambda A}.
+\]
+This curve is a geodesic for the affine-invariant metric $g_M(U,V)=\tr(M^{-1}UM^{-1}V)$ on positive definite matrices~\cite[Sec.~3.3]{pennec2006}. By \eqref{eq:identities}, $\tr S(\theta_\lambda)=\tr(M_\lambda^{-1}S_0)$. Consider the potential
+\begin{equation}
+V_\theta(\lambda)=\gamma\tr(M_\lambda\theta\theta^\top)
++\frac{\sigma^2}{2}\tr(M_\lambda^{-1}S_0).
+\label{eq:potential}
+\end{equation}
+Both terms are nonnegative. Since $A$ commutes with $T_\lambda$, differentiation and \eqref{eq:identities} give
+\begin{align}
+V_\theta'(\lambda)
+&=2\gamma\theta_\lambda^\top A\theta_\lambda
+-\sigma^2\tr(AS(\theta_\lambda))\notag\\
+&=-G(\theta_\lambda),\label{eq:first}\\
+V_\theta''(\lambda)
+&=4\gamma\|AT_\lambda\theta\|^2\notag\\
+&\quad+2\sigma^2\|AT_\lambda^{-1}S_0^{1/2}\|_F^2\geq0.
+\label{eq:second}
+\end{align}
+A finite equilibrium minimizes $V_\theta$. Liu Ziyin, Xu, and Chuang~\cite[Thm.~4, App.~B.3]{liu2025} derive a similar curvature bound for the uncentered second moment of minibatch gradients. Here $S$ is the centered covariance.
+
+\section{Equilibrium properties}
+\begin{theorem}[Noise equilibrium]
+Under the assumptions of Section~1, fix $\theta$ and set $\kappa_\theta=V_\theta''(0)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $C(\theta_\lambda)$ is nondecreasing and $G(\theta_\lambda)$ is nonincreasing in $\lambda$.
+\item There exists $\lambda^*\in\R\cup\{-\infty,+\infty\}$ such that $\lim_{\lambda\to\lambda^*}G(\theta_\lambda)=0$.
+\item If $\kappa_\theta>0$, this coordinate is unique and $G(\theta_\lambda)$ is strictly decreasing. If $\kappa_\theta=0$, the drift vanishes on the entire orbit.
+\item If $\lambda^*$ is finite and $\kappa_\theta>0$, the locally defined equilibrium coordinate $\lambda^*(\cdot)$ is differentiable at $\theta$ whenever $S$ is differentiable at $\theta$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (i), direct differentiation gives
+\[
+\begin{aligned}
+\frac{d}{d\lambda}C(\theta_\lambda)&=\|A\theta_\lambda\|^2\geq0,\\
+\frac{d}{d\lambda}G(\theta_\lambda)&=-V_\theta''(\lambda)\leq0.
+\end{aligned}
+\]
+
+\balance
+For (ii)--(iii), $T_\lambda$ is invertible and commutes with $A$. Hence each positively weighted squared norm in \eqref{eq:second} vanishes identically or is positive everywhere. If $\kappa_\theta=0$, then $V_\theta$ is affine and nonnegative on $\R$, hence constant, and $G\equiv0$ on the orbit. Otherwise $V_\theta''>0$ everywhere and $V_\theta'$ is strictly increasing.
+
+A finite zero of $V_\theta'$ is unique. If none exists, $V_\theta'$ has constant sign by continuity. Suppose $V_\theta'>0$. Monotonicity gives $c=\lim_{\lambda\to-\infty}V_\theta'(\lambda)\geq0$. For $\lambda<0$,
+\[
+V_\theta(\lambda)=V_\theta(0)-\int_\lambda^0V_\theta'(u)\,du
+\leq V_\theta(0)+c\lambda.
+\]
+Since $V_\theta\geq0$, necessarily $c=0$. For $V_\theta'<0$, the same argument at $+\infty$ gives a zero limit. Strict monotonicity excludes a second zero, finite or asymptotic.
+
+For (iv), put $F(\theta,\lambda)=V_\theta'(\lambda)$. Fix a finite root $(\theta_0,\lambda_0)$ with $c=\partial_\lambda F(\theta_0,\lambda_0)>0$. Assume $S$ is differentiable at $\theta_0$. Writing the last squared norm in \eqref{eq:second} as $\tr(A^2 T_\lambda^{-2}S(\theta))$ shows that $\partial_\lambda F$ is continuous at the root. Hence $\partial_\lambda F\geq c/2$ nearby.
+
+Choose a small interval around $\lambda_0$. At its endpoints $F(\theta_0,\cdot)$ has opposite signs. These signs persist for $\theta$ close to $\theta_0$, so there is a unique root in the interval.
+
+Let $u=\theta-\theta_0$ and $\delta=\lambda^*(\theta_0+u)-\lambda_0$. The mean value theorem in $\lambda$ gives
+\begin{equation}
+0=F(\theta_0+u,\lambda_0)
++\partial_\lambda F(\theta_0+u,\widetilde\lambda)\,\delta,
+\label{eq:mvt}
+\end{equation}
+where $\widetilde\lambda$ lies between $\lambda_0$ and $\lambda_0+\delta$. Differentiability of $S$ at $\theta_0$ gives $F(\theta_0+u,\lambda_0)=D_\theta F(\theta_0,\lambda_0)[u]+o(\|u\|)$, so \eqref{eq:mvt} implies $\delta=O(\|u\|)$. In particular $\widetilde\lambda\to\lambda_0$, and continuity of $\partial_\lambda F$ at the root gives
+\[
+D\lambda^*(\theta_0)[u]
+=-\frac{D_\theta F(\theta_0,\lambda_0)[u]}{V_{\theta_0}''(\lambda_0)}.
+\]
+Thus $\Pi(\theta)=T_{\lambda^*(\theta)}\theta$ is also differentiable. The argument never differentiates $S^{1/2}$, so singular covariances are allowed. If $S\in C^1$, the implicit function theorem gives $\Pi\in C^1$ locally.
+\end{proof}
+
+\section{Normalization and scope}
+Varying $\lambda$ moves along a level set of each sample loss. A zero of $G$ on this orbit gives no convergence guarantee for SGD.
+
+Equation (6) of \cite{ziyin2024} prints $C_{\rm p}=\theta^\top A\theta=2C$. Under the diffusion~\eqref{eq:sde}, its drift is
+\[
+\mathcal LC_{\rm p}=-4\gamma C_{\rm p}+2\sigma^2\tr(AS(\theta)).
+\]
+Equation~(7) of \cite{ziyin2024} uses $\sigma^2$ for the trace coefficient. To recover that formula, replace $\gamma$ by $2\gamma$ in the potential~\eqref{eq:potential} and use $C_{\rm p}$ for monotonicity. The two conventions can give different roots at fixed $\gamma$ and $\sigma^2$.
+
+\smallskip
+{\small\textbf{Disclosure.} AI assistance was used to write the verification code and check the derivation for logical errors.\par}
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{ziyin2024}
+Liu Ziyin, Mingze Wang, Hongchao Li, and Lei Wu.
+\newblock \href{https://proceedings.neurips.cc/paper_files/paper/2024/file/aa933b5abc1be30baece1d230ec575a7-Paper-Conference.pdf}{Parameter symmetry and noise equilibrium of stochastic gradient descent}.
+\newblock \emph{NeurIPS}, 2024.
+\bibitem{pennec2006}
+Xavier Pennec, Pierre Fillard, and Nicholas Ayache.
+\newblock \href{https://doi.org/10.1007/s11263-005-3222-z}{A Riemannian framework for tensor computing}.
+\newblock \emph{International Journal of Computer Vision}, 66(1):41--66, 2006.
+\bibitem{liu2025}
+Liu Ziyin, Yizhou Xu, and Isaac Chuang.
+\newblock \href{https://papers.neurips.cc/paper_files/paper/2025/file/51173cf34c5faac9796a47dc2fdd3a71-Paper-Conference.pdf}{Neural thermodynamics: Entropic forces in deep and universal representation learning}.
+\newblock \emph{NeurIPS}, 2025.
+\end{thebibliography}
+\end{document}
