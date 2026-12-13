@@ -1,0 +1,5 @@
+verification/runs/
+__pycache__/
+*.aux
+*.log
+*.out
